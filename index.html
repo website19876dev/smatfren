@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadhan Berkah x Smartfren</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sf-red: #e11937;
+            --sf-dark: #1a1a1a;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #000;
+            height: 100vh; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+            color: white;
+        }
+
+        /* Latar Belakang Gradient Dinamis */
+        .bg-gradient {
+            position: absolute; width: 100%; height: 100%;
+            background: radial-gradient(circle at 0% 0%, #4a0404 0%, #000 50%),
+                        radial-gradient(circle at 100% 100%, #e1193733 0%, #000 50%);
+            z-index: -1;
+        }
+
+        /* Card Utama */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 28px;
+            padding: 35px;
+            width: 90%; max-width: 380px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-box {
+            background: var(--sf-red);
+            color: white;
+            display: inline-block;
+            padding: 5px 15px;
+            font-weight: 800;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        h2 { font-weight: 800; margin: 5px 0; font-size: 1.6rem; }
+        p { opacity: 0.7; font-size: 0.9rem; margin-bottom: 25px; }
+
+        /* Input Styling */
+        .form-group { text-align: left; margin-bottom: 15px; }
+        label { font-size: 12px; font-weight: 600; opacity: 0.8; margin-left: 5px; }
+        
+        input {
+            width: 100%; padding: 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px; color: white;
+            margin-top: 5px; outline: none; transition: 0.3s;
+            box-sizing: border-box;
+        }
+        input:focus { border-color: var(--sf-red); background: rgba(255,255,255,0.1); }
+
+        .captcha-row { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+        #cap-view { 
+            background: white; color: black; font-weight: 800;
+            padding: 10px; border-radius: 8px; letter-spacing: 3px;
+        }
+
+        /* Button */
+        .btn {
+            background: var(--sf-red);
+            color: white; border: none; padding: 16px;
+            width: 100%; border-radius: 12px;
+            font-weight: 700; cursor: pointer; transition: 0.3s;
+            margin-top: 10px; box-shadow: 0 8px 15px rgba(225, 25, 55, 0.3);
+        }
+        .btn:hover { transform: scale(1.02); background: #ff1f3d; }
+
+        /* Screen Kuota */
+        #claim-screen { display: none; }
+        .promo-box {
+            background: linear-gradient(135deg, #e11937, #8b0000);
+            padding: 20px; border-radius: 20px; margin: 20px 0;
+        }
+        .gb-text { font-size: 4rem; font-weight: 800; display: block; line-height: 1; }
+
+        /* Toast Notif */
+        #toast {
+            position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+            background: #27ae60; color: white; padding: 15px 25px;
+            border-radius: 50px; font-weight: 600; transition: 0.5s; z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+
+    <div id="toast">✅ Berhasil mengaktifkan Smartfren 10GB!</div>
+
+    <div class="card" id="login-screen">
+        <div class="logo-box">smartfren.</div>
+        <h2>Ramadhan Berkah</h2>
+        <p>Verifikasi data untuk mendapatkan benefit.</p>
+
+        <div class="form-group">
+            <label>Nama Pengguna</label>
+            <input type="text" id="in-name" placeholder="Nama Anda">
+        </div>
+
+        <div class="form-group">
+            <label>Nomor HP Smartfren</label>
+            <input type="number" id="in-phone" placeholder="088xxxxxxxxx">
+        </div>
+
+        <div class="form-group">
+            <label>Bukan Robot</label>
+            <div class="captcha-row">
+                <div id="cap-view">SF24</div>
+                <input type="text" id="in-cap" placeholder="Kode" style="margin:0">
+            </div>
+        </div>
+
+        <button class="btn" onclick="prosesLogin()">CEK NOMOR</button>
+    </div>
+
+    <div class="card" id="claim-screen">
+        <div class="logo-box">KHUSUS RAMADHAN</div>
+        <h2 id="user-greet">Halo, Sahabat!</h2>
+        <p>Nomor Anda terdeteksi aktif. Silakan klaim kuota.</p>
+
+        <div class="promo-box">
+            <span class="gb-text">10GB</span>
+            <span style="font-weight: 600;">KUOTA NONSTOP</span>
+        </div>
+
+        <button class="btn" id="btn-klaim" onclick="prosesKlaim()">AMBIL SEKARANG</button>
+        <p style="font-size: 11px; margin-top: 15px;">*Berlaku selama bulan Ramadhan 1447H</p>
+    </div>
+
+    <script>
+        // Membuat Kode Captcha Acak
+        let code = "SF" + Math.floor(Math.random() * 89 + 10);
+        document.getElementById('cap-view').innerText = code;
+
+        function prosesLogin() {
+            const name = document.getElementById('in-name').value;
+            const phone = document.getElementById('in-phone').value;
+            const cap = document.getElementById('in-cap').value.toUpperCase();
+
+            if(!name || phone.length < 10) {
+                alert("Mohon lengkapi Nama dan No HP dengan benar!");
+                return;
+            }
+            if(cap !== code) {
+                alert("Kode verifikasi salah!");
+                return;
+            }
+
+            // Transisi
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('claim-screen').style.display = 'block';
+            document.getElementById('user-greet').innerText = "Ahlan, " + name + "!";
+        }
+
+        function prosesKlaim() {
+            const btn = document.getElementById('btn-klaim');
+            btn.innerText = "SEDANG DIPROSES...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const toast = document.getElementById('toast');
+                toast.style.top = '20px';
+                btn.innerText = "KUOTA BERHASIL DIAMBIL";
+                btn.style.background = "#27ae60";
+
+                setTimeout(() => { toast.style.top = '-100px'; }, 4000);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
